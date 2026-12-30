@@ -1,0 +1,391 @@
+/**
+ * CopyClickWP — Estilos del panel de ajustes y vista previa en vivo
+ *
+ * @package CopyClickWP
+ */
+
+.ccwp-admin-wrap {
+	max-width: 1180px;
+	margin: 20px 20px 40px 0;
+}
+
+.ccwp-admin-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 20px 24px;
+	margin-bottom: 22px;
+	background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+	border-radius: 12px;
+	color: #f8fafc;
+	box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+}
+
+.ccwp-admin-brand {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+
+.ccwp-admin-logo {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 10px;
+	background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+	box-shadow: 0 4px 10px rgba(37, 99, 235, 0.35);
+	flex-shrink: 0;
+}
+
+.ccwp-admin-header h1 {
+	margin: 0;
+	padding: 0;
+	font-size: 22px;
+	font-weight: 700;
+	color: #ffffff;
+	line-height: 1.2;
+}
+
+.ccwp-admin-subtitle {
+	margin: 4px 0 0;
+	font-size: 13px;
+	color: #cbd5e1;
+}
+
+.ccwp-version-pill {
+	display: inline-flex;
+	align-items: center;
+	padding: 4px 12px;
+	font-size: 12px;
+	font-weight: 600;
+	color: #bae6fd;
+	background: rgba(56, 189, 248, 0.16);
+	border: 1px solid rgba(56, 189, 248, 0.32);
+	border-radius: 999px;
+}
+
+/* Grid principal de 2 columnas */
+.ccwp-admin-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.95fr);
+	gap: 22px;
+	align-items: start;
+}
+
+.ccwp-card {
+	background: #ffffff;
+	border: 1px solid #e2e8f0;
+	border-radius: 10px;
+	padding: 20px 22px;
+	margin-bottom: 18px;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.ccwp-card-title {
+	margin: 0 0 16px;
+	padding-bottom: 10px;
+	font-size: 15px;
+	font-weight: 600;
+	color: #0f172a;
+	border-bottom: 1px solid #f1f5f9;
+}
+
+.ccwp-field {
+	margin-bottom: 16px;
+}
+
+.ccwp-field:last-child {
+	margin-bottom: 0;
+}
+
+.ccwp-field-row {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 14px;
+	margin-bottom: 16px;
+}
+
+.ccwp-field-row .ccwp-field {
+	margin-bottom: 0;
+}
+
+.ccwp-label {
+	display: block;
+	margin-bottom: 6px;
+	font-weight: 600;
+	font-size: 13px;
+	color: #1e293b;
+}
+
+.ccwp-admin-wrap input[type="text"],
+.ccwp-select {
+	width: 100%;
+	max-width: 100%;
+	min-height: 36px;
+	border-radius: 6px;
+	border: 1px solid #cbd5e1;
+	padding: 6px 10px;
+	box-sizing: border-box;
+}
+
+.ccwp-admin-wrap input[type="text"]:focus,
+.ccwp-select:focus {
+	border-color: #2563eb;
+	box-shadow: 0 0 0 1px #2563eb;
+}
+
+/* Lista de interruptores / checkboxes */
+.ccwp-toggle-list {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.ccwp-toggle {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 10px 12px;
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+	background: #f8fafc;
+	cursor: pointer;
+	transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ccwp-toggle:hover {
+	border-color: #cbd5e1;
+	background: #f1f5f9;
+}
+
+.ccwp-toggle input[type="checkbox"] {
+	margin-top: 3px;
+	flex-shrink: 0;
+}
+
+.ccwp-toggle strong {
+	display: block;
+	font-size: 13px;
+	color: #0f172a;
+}
+
+.ccwp-toggle small {
+	display: block;
+	margin-top: 2px;
+	font-size: 12px;
+	color: #64748b;
+	line-height: 1.45;
+}
+
+/* Selectores de color personalizado */
+.ccwp-color-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 12px;
+	margin-top: 14px;
+	padding: 14px;
+	background: #f8fafc;
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+}
+
+.ccwp-color-grid.is-hidden,
+.ccwp-lang-badge.is-hidden {
+	display: none;
+}
+
+.ccwp-color-item label {
+	display: block;
+	margin-bottom: 6px;
+	font-size: 12px;
+	font-weight: 600;
+	color: #334155;
+}
+
+.ccwp-color-input-wrap {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.ccwp-color-input-wrap input[type="color"] {
+	width: 36px;
+	height: 32px;
+	padding: 2px;
+	border: 1px solid #cbd5e1;
+	border-radius: 6px;
+	background: #ffffff;
+	cursor: pointer;
+}
+
+.ccwp-color-hex {
+	font-size: 12px;
+	padding: 2px 6px;
+	border-radius: 4px;
+	background: #e2e8f0;
+	color: #0f172a;
+}
+
+/* Barra de guardado y caja de reseteo */
+.ccwp-actions-bar {
+	margin-bottom: 18px;
+}
+
+.ccwp-reset-box {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 16px 20px;
+	background: #fffbeb;
+	border: 1px solid #fde68a;
+	border-radius: 10px;
+}
+
+.ccwp-reset-box strong {
+	display: block;
+	font-size: 13px;
+	color: #92400e;
+}
+
+.ccwp-reset-box .description {
+	margin: 2px 0 0;
+	color: #b45309;
+}
+
+.ccwp-reset-btn {
+	flex-shrink: 0;
+}
+
+/* Vista previa en vivo (columna derecha fija) */
+.ccwp-admin-sidebar {
+	position: sticky;
+	top: 46px;
+}
+
+.ccwp-preview-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+
+.ccwp-preview-header .ccwp-card-title {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.ccwp-preview-hint {
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: #0369a1;
+	background: #e0f2fe;
+	padding: 3px 8px;
+	border-radius: 999px;
+}
+
+.ccwp-preview-stage {
+	margin-top: 14px;
+	padding: 16px;
+	border-radius: 10px;
+	background: #f8fafc;
+	border: 1px solid #e2e8f0;
+}
+
+.ccwp-preview-pre {
+	margin: 0;
+	padding: 16px;
+	border-radius: 8px;
+	background: #0d1117;
+	color: #e6edf3;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-size: 12.5px;
+	line-height: 1.6;
+	overflow-x: auto;
+}
+
+.ccwp-preview-stage.ccwp-theme-light .ccwp-preview-pre {
+	background: #f1f5f9;
+	color: #0f172a;
+	border: 1px solid #e2e8f0;
+}
+
+.ccwp-preview-inline-box {
+	margin-top: 16px;
+	padding-top: 14px;
+	border-top: 1px dashed #cbd5e1;
+}
+
+.ccwp-preview-inline-label {
+	margin: 0 0 6px;
+	font-size: 12px;
+	font-weight: 600;
+	color: #475569;
+}
+
+.ccwp-preview-paragraph {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.6;
+	color: #1e293b;
+}
+
+#ccwp-preview-inline-code {
+	padding: 2px 6px;
+	background: #e2e8f0;
+	color: #0f172a;
+	font-size: 12px;
+}
+
+#ccwp-preview-inline-code.is-disabled {
+	cursor: default;
+	opacity: 0.55;
+	box-shadow: none;
+}
+
+/* Pie de página discreto */
+.ccwp-admin-footer {
+	margin-top: 24px;
+	padding-top: 14px;
+	border-top: 1px solid #e2e8f0;
+	color: #64748b;
+	font-size: 12.5px;
+}
+
+.ccwp-admin-footer a {
+	color: #0f766e;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.ccwp-admin-footer a:hover {
+	text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+	.ccwp-admin-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.ccwp-admin-sidebar {
+		position: static;
+	}
+
+	.ccwp-field-row,
+	.ccwp-color-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.ccwp-reset-box {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+}

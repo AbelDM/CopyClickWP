@@ -1,0 +1,291 @@
+/**
+ * CopyClickWP — Estilos del frontend
+ * Temas Claro, Oscuro (GitHub Dark / VS Code) y Personalizado.
+ *
+ * @package CopyClickWP
+ */
+
+/* ==========================================================================
+   Variables por tema
+   ========================================================================== */
+.ccwp-theme-dark {
+	--ccwp-btn-bg: rgba(30, 41, 59, 0.92);
+	--ccwp-btn-bg-hover: #334155;
+	--ccwp-btn-text: #f1f5f9;
+	--ccwp-btn-border: rgba(148, 163, 184, 0.25);
+	--ccwp-accent: #22c55e;
+	--ccwp-accent-text: #ffffff;
+	--ccwp-badge-bg: rgba(15, 23, 42, 0.82);
+	--ccwp-badge-text: #94a3b8;
+	--ccwp-badge-border: rgba(148, 163, 184, 0.2);
+	--ccwp-tooltip-bg: #0f172a;
+	--ccwp-tooltip-text: #f8fafc;
+	--ccwp-focus-ring: #38bdf8;
+}
+
+.ccwp-theme-light {
+	--ccwp-btn-bg: rgba(255, 255, 255, 0.95);
+	--ccwp-btn-bg-hover: #f1f5f9;
+	--ccwp-btn-text: #0f172a;
+	--ccwp-btn-border: rgba(15, 23, 42, 0.14);
+	--ccwp-accent: #16a34a;
+	--ccwp-accent-text: #ffffff;
+	--ccwp-badge-bg: rgba(248, 250, 252, 0.92);
+	--ccwp-badge-text: #475569;
+	--ccwp-badge-border: rgba(15, 23, 42, 0.12);
+	--ccwp-tooltip-bg: #1e293b;
+	--ccwp-tooltip-text: #ffffff;
+	--ccwp-focus-ring: #2563eb;
+}
+
+.ccwp-theme-custom {
+	--ccwp-btn-bg: var(--ccwp-custom-bg, #1e293b);
+	--ccwp-btn-bg-hover: var(--ccwp-custom-bg, #1e293b);
+	--ccwp-btn-text: var(--ccwp-custom-text, #f8fafc);
+	--ccwp-btn-border: rgba(148, 163, 184, 0.28);
+	--ccwp-accent: var(--ccwp-custom-accent, #22c55e);
+	--ccwp-accent-text: #ffffff;
+	--ccwp-badge-bg: var(--ccwp-custom-bg, #1e293b);
+	--ccwp-badge-text: var(--ccwp-custom-text, #f8fafc);
+	--ccwp-badge-border: rgba(148, 163, 184, 0.24);
+	--ccwp-tooltip-bg: var(--ccwp-custom-accent, #22c55e);
+	--ccwp-tooltip-text: #ffffff;
+	--ccwp-focus-ring: var(--ccwp-custom-accent, #22c55e);
+}
+
+/* ==========================================================================
+   Contenedor de bloque <pre>
+   ========================================================================== */
+.ccwp-block-wrap {
+	position: relative;
+	display: block;
+	max-width: 100%;
+}
+
+.ccwp-block-wrap > pre {
+	position: relative;
+	transition: box-shadow 0.2s ease;
+}
+
+.ccwp-block-wrap.ccwp-has-badge > pre,
+.ccwp-block-wrap.ccwp-mode-always > pre {
+	padding-top: 2.75rem;
+}
+
+/* Modo clic directo sobre todo el bloque */
+.ccwp-block-wrap.ccwp-mode-click > pre {
+	cursor: pointer;
+}
+
+.ccwp-block-wrap.ccwp-mode-click > pre:hover {
+	box-shadow: inset 0 0 0 1px var(--ccwp-btn-border);
+}
+
+/* ==========================================================================
+   Badge de lenguaje (esquina superior izquierda)
+   ========================================================================== */
+.ccwp-lang-badge {
+	position: absolute;
+	top: 10px;
+	left: 12px;
+	z-index: 4;
+	display: inline-flex;
+	align-items: center;
+	padding: 3px 8px;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.3;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: var(--ccwp-badge-text);
+	background: var(--ccwp-badge-bg);
+	border: 1px solid var(--ccwp-badge-border);
+	border-radius: 5px;
+	pointer-events: none;
+	user-select: none;
+	backdrop-filter: blur(6px);
+	-webkit-backdrop-filter: blur(6px);
+}
+
+/* ==========================================================================
+   Botón flotante de copia (esquina superior derecha)
+   ========================================================================== */
+.ccwp-copy-btn {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	z-index: 5;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	padding: 5px 10px;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.3;
+	color: var(--ccwp-btn-text);
+	background: var(--ccwp-btn-bg);
+	border: 1px solid var(--ccwp-btn-border);
+	border-radius: 6px;
+	cursor: pointer;
+	appearance: none;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+	backdrop-filter: blur(6px);
+	-webkit-backdrop-filter: blur(6px);
+	transition: opacity 0.18s ease, transform 0.15s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.ccwp-copy-btn:hover {
+	background: var(--ccwp-btn-bg-hover);
+	filter: brightness(1.06);
+}
+
+.ccwp-copy-btn:active {
+	transform: scale(0.97);
+}
+
+.ccwp-copy-btn:focus-visible {
+	outline: 2px solid var(--ccwp-focus-ring);
+	outline-offset: 2px;
+	opacity: 1 !important;
+	pointer-events: auto !important;
+}
+
+.ccwp-copy-btn .ccwp-icon-copy,
+.ccwp-copy-btn .ccwp-icon-check {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+.ccwp-copy-btn .ccwp-icon-check {
+	display: none;
+}
+
+/* Estado copiado (feedback visual 2s) */
+.ccwp-copy-btn.is-copied {
+	background: var(--ccwp-accent);
+	border-color: var(--ccwp-accent);
+	color: var(--ccwp-accent-text);
+	opacity: 1 !important;
+	pointer-events: auto !important;
+}
+
+.ccwp-copy-btn.is-copied .ccwp-icon-copy {
+	display: none;
+}
+
+.ccwp-copy-btn.is-copied .ccwp-icon-check {
+	display: inline-flex;
+}
+
+/* Visibilidad según modo configurado */
+.ccwp-mode-hover .ccwp-copy-btn,
+.ccwp-mode-click .ccwp-copy-btn {
+	opacity: 0;
+	pointer-events: none;
+}
+
+.ccwp-mode-hover:hover .ccwp-copy-btn,
+.ccwp-mode-hover:focus-within .ccwp-copy-btn,
+.ccwp-mode-click:focus-within .ccwp-copy-btn {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+/* En dispositivos táctiles (sin hover), mantener el botón accesible */
+@media (hover: none) {
+	.ccwp-mode-hover .ccwp-copy-btn {
+		opacity: 0.92;
+		pointer-events: auto;
+	}
+}
+
+/* ==========================================================================
+   Etiquetas <code> en línea (clic directo + tooltip discreto)
+   ========================================================================== */
+.ccwp-inline-code {
+	position: relative;
+	cursor: pointer;
+	border-radius: 4px;
+	transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ccwp-inline-code:hover {
+	box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.28);
+}
+
+.ccwp-inline-code:focus-visible {
+	outline: 2px solid var(--ccwp-focus-ring, #2563eb);
+	outline-offset: 2px;
+}
+
+.ccwp-inline-code::after {
+	content: attr(data-ccwp-tooltip);
+	position: absolute;
+	left: 50%;
+	bottom: calc(100% + 7px);
+	transform: translateX(-50%) translateY(4px);
+	z-index: 20;
+	padding: 4px 8px;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.2;
+	white-space: nowrap;
+	color: var(--ccwp-tooltip-text, #ffffff);
+	background: var(--ccwp-accent, #22c55e);
+	border-radius: 5px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.ccwp-inline-code::before {
+	content: "";
+	position: absolute;
+	left: 50%;
+	bottom: calc(100% + 2px);
+	transform: translateX(-50%) translateY(4px);
+	z-index: 20;
+	border: 5px solid transparent;
+	border-top-color: var(--ccwp-accent, #22c55e);
+	border-bottom-width: 0;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.ccwp-inline-code.is-copied::after,
+.ccwp-inline-code.is-copied::before {
+	opacity: 1;
+	transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================================================
+   Accesibilidad: región aria-live oculta visualmente
+   ========================================================================== */
+.ccwp-sr-only {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	padding: 0 !important;
+	margin: -1px !important;
+	overflow: hidden !important;
+	clip: rect(0, 0, 0, 0) !important;
+	white-space: nowrap !important;
+	border: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ccwp-copy-btn,
+	.ccwp-inline-code,
+	.ccwp-inline-code::after,
+	.ccwp-inline-code::before {
+		transition: none !important;
+	}
+}
