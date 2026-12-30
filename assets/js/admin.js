@@ -12,6 +12,7 @@
 		var badgeToggle = document.getElementById('ccwp_show_language_badge');
 		var btnTextInput = document.getElementById('ccwp_button_text');
 		var copiedTextInput = document.getElementById('ccwp_copied_text');
+		var hoverTooltipInput = document.getElementById('ccwp_hover_tooltip_text');
 		var themeSelect = document.getElementById('ccwp_theme');
 		var customColorsBox = document.getElementById('ccwp_custom_colors');
 		var bgColorInput = document.getElementById('ccwp_custom_bg');
@@ -43,6 +44,7 @@
 			var enableInline = inlineToggle ? inlineToggle.checked : true;
 			var btnText = (btnTextInput && btnTextInput.value.trim()) ? btnTextInput.value.trim() : 'Copiar';
 			var copiedText = (copiedTextInput && copiedTextInput.value.trim()) ? copiedTextInput.value.trim() : '¡Copiado!';
+			var hoverTooltip = hoverTooltipInput ? hoverTooltipInput.value.trim() : '';
 
 			// Mostrar u ocultar pickers de tema personalizado.
 			if (customColorsBox) {
@@ -54,6 +56,7 @@
 			previewStage.setAttribute('data-mode', mode);
 
 			previewBlock.className = 'ccwp-block-wrap ccwp-mode-' + mode + ' ccwp-theme-' + theme + (showBadge ? ' ccwp-has-badge' : '');
+			previewBlock.setAttribute('data-ccwp-hover-tooltip', hoverTooltip);
 
 			if (previewBadge) {
 				previewBadge.classList.toggle('is-hidden', !showBadge);
@@ -64,8 +67,9 @@
 			}
 
 			if (previewInline) {
-				previewInline.className = 'ccwp-inline-code ccwp-theme-' + theme + (enableInline ? '' : ' is-disabled');
-				previewInline.setAttribute('data-ccwp-tooltip', copiedText);
+				var wasInlineCopied = previewInline.classList.contains('is-copied');
+				previewInline.className = 'ccwp-inline-code ccwp-theme-' + theme + (enableInline ? '' : ' is-disabled') + (wasInlineCopied ? ' is-copied' : '');
+				previewInline.setAttribute('data-ccwp-tooltip', wasInlineCopied ? copiedText : hoverTooltip);
 			}
 
 			// Inyectar variables CSS personalizadas en vivo.
@@ -111,10 +115,12 @@
 			}
 
 			previewBtn.classList.add('is-copied');
+			previewBlock.classList.add('is-copied');
 			previewBtnLabel.textContent = copiedText;
 
 			previewTimer = window.setTimeout(function () {
 				previewBtn.classList.remove('is-copied');
+				previewBlock.classList.remove('is-copied');
 				previewBtnLabel.textContent = btnText;
 				previewTimer = null;
 			}, 2000);
@@ -127,12 +133,16 @@
 			if (!previewInline || (inlineToggle && !inlineToggle.checked)) {
 				return;
 			}
+			var copiedText = (copiedTextInput && copiedTextInput.value.trim()) ? copiedTextInput.value.trim() : '¡Copiado!';
+			var hoverTooltip = hoverTooltipInput ? hoverTooltipInput.value.trim() : '';
 			if (inlineTimer) {
 				window.clearTimeout(inlineTimer);
 			}
+			previewInline.setAttribute('data-ccwp-tooltip', copiedText);
 			previewInline.classList.add('is-copied');
 			inlineTimer = window.setTimeout(function () {
 				previewInline.classList.remove('is-copied');
+				previewInline.setAttribute('data-ccwp-tooltip', hoverTooltip);
 				inlineTimer = null;
 			}, 2000);
 		}
@@ -144,6 +154,7 @@
 			badgeToggle,
 			btnTextInput,
 			copiedTextInput,
+			hoverTooltipInput,
 			themeSelect,
 			bgColorInput,
 			textColorInput,

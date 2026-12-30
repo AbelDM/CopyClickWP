@@ -2,7 +2,7 @@
 
 Plugin profesional, accesible y ultraligero para WordPress que añade copia de código con un clic en bloques `<pre>` y etiquetas `<code>` en línea.
 
-![Versión](https://img.shields.io/badge/version-1.0.0-blue.svg)
+![Versión](https://img.shields.io/badge/version-1.0.1-blue.svg)
 ![WordPress](https://img.shields.io/badge/WordPress-5.8%2B-21759b.svg)
 ![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)
 ![Licencia](https://img.shields.io/badge/License-GPL--2.0--or--later-green.svg)
@@ -14,6 +14,7 @@ Plugin profesional, accesible y ultraligero para WordPress que añade copia de c
 - **Diferenciación automática (`<pre>` vs `<code>` en línea):**
   - En bloques `<pre>`: muestra un botón flotante accesible en la esquina superior derecha (siempre visible, solo al hacer *hover* o clic directo en el bloque) y un *badge* discreto con el lenguaje detectado (`PHP`, `JS`, `CSS`, `HTML`, `Bash`, `SQL`, etc.).
   - En etiquetas `<code>` en línea dentro de párrafos: permite copiar con clic directo mostrando un *tooltip* limpio (`¡Copiado!`) sin superponer botones.
+- **Tooltip configurable al pasar el cursor (hover):** Muestra un aviso discreto (por defecto: *"Este texto se puede copiar"*) al pasar el cursor sobre bloques `<pre>` o códigos `<code>` copiables, personalizable o desactivable desde ajustes.
 - **Limpieza inteligente al copiar:**
   - Ignora números de línea generados por resaltadores de sintaxis (Prism, Highlight.js, etc.).
   - Opción para limpiar símbolos de prompt de terminal (`$ `, `> `) al inicio de cada línea.
@@ -79,6 +80,17 @@ copyclickwp/
     └── images/
         └── icon.svg
 ```
+
+---
+
+## Historial de cambios
+
+### 1.0.1
+- Nuevo tooltip configurable al pasar el cursor sobre bloques `<pre>` y códigos `<code>` copiables (por defecto: *"Este texto se puede copiar"*).
+- Campo **Tooltip al pasar el cursor** en **Ajustes → CopyClickWP** conectado a la vista previa en vivo (dejar vacío para ocultar).
+
+### 1.0.0
+- Lanzamiento inicial de CopyClickWP.
 
 ---
 

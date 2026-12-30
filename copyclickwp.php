@@ -3,7 +3,7 @@
  * Plugin Name:       CopyClickWP
  * Plugin URI:        https://github.com/AbelDM/CopyClickWP
  * Description:       Botón moderno de copiar código con un clic para bloques &lt;pre&gt; y etiquetas &lt;code&gt; en línea. Accesible (A11y), optimizado para WPO, compatible con Gutenberg, Classic Editor, WPBakery y Elementor.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Abel Daza
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Constantes principales del plugin.
  */
-define( 'CCWP_VERSION', '1.0.0' );
+define( 'CCWP_VERSION', '1.0.1' );
 define( 'CCWP_PLUGIN_FILE', __FILE__ );
 define( 'CCWP_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CCWP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -48,6 +48,7 @@ function ccwp_get_default_options() {
 		'force_global_load'   => 0,
 		'button_text'         => __( 'Copiar', 'copyclickwp' ),
 		'copied_text'         => __( '¡Copiado!', 'copyclickwp' ),
+		'hover_tooltip_text'  => __( 'Este texto se puede copiar', 'copyclickwp' ),
 		'theme'               => 'dark',
 		'custom_bg'           => '#1e293b',
 		'custom_text'         => '#f8fafc',

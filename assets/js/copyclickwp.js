@@ -373,11 +373,15 @@
 	 */
 	function showButtonFeedback(btn) {
 		var label = btn.querySelector('.ccwp-btn-label');
+		var wrap = btn.closest('.ccwp-block-wrap');
 		if (btn._ccwpTimer) {
 			window.clearTimeout(btn._ccwpTimer);
 		}
 
 		btn.classList.add('is-copied');
+		if (wrap) {
+			wrap.classList.add('is-copied');
+		}
 		if (label) {
 			label.textContent = config.copiedText || '¡Copiado!';
 		}
@@ -385,6 +389,9 @@
 
 		btn._ccwpTimer = window.setTimeout(function () {
 			btn.classList.remove('is-copied');
+			if (wrap) {
+				wrap.classList.remove('is-copied');
+			}
 			if (label) {
 				label.textContent = config.buttonText || 'Copiar';
 			}
@@ -408,6 +415,7 @@
 
 		codeEl._ccwpTimer = window.setTimeout(function () {
 			codeEl.classList.remove('is-copied');
+			codeEl.setAttribute('data-ccwp-tooltip', typeof config.hoverTooltipText === 'string' ? config.hoverTooltipText : '');
 			codeEl._ccwpTimer = null;
 		}, FEEDBACK_DURATION);
 	}
@@ -428,6 +436,9 @@
 		var themeClass = 'ccwp-theme-' + (config.theme || 'dark');
 		var modeClass = 'ccwp-mode-' + (config.preMode || 'hover');
 		wrap.className = 'ccwp-block-wrap ' + themeClass + ' ' + modeClass;
+		if (typeof config.hoverTooltipText === 'string' && config.hoverTooltipText.trim() !== '') {
+			wrap.setAttribute('data-ccwp-hover-tooltip', config.hoverTooltipText.trim());
+		}
 
 		var langLabel = config.showLanguageBadge ? detectLanguage(preEl) : '';
 		if (langLabel) {
@@ -464,7 +475,7 @@
 
 		codeEl.setAttribute('data-ccwp-initialized', 'true');
 		codeEl.classList.add('ccwp-inline-code', 'ccwp-theme-' + (config.theme || 'dark'));
-		codeEl.setAttribute('data-ccwp-tooltip', config.copiedText || '¡Copiado!');
+		codeEl.setAttribute('data-ccwp-tooltip', typeof config.hoverTooltipText === 'string' ? config.hoverTooltipText.trim() : '');
 
 		if (!codeEl.hasAttribute('tabindex')) {
 			codeEl.setAttribute('tabindex', '0');

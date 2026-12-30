@@ -176,6 +176,14 @@ class CopyClickWP_Settings {
 		$copied_text = function_exists( 'mb_substr' ) ? mb_substr( $copied_text, 0, 40 ) : substr( $copied_text, 0, 40 );
 		$clean['copied_text'] = '' !== trim( $copied_text ) ? trim( $copied_text ) : $defaults['copied_text'];
 
+		if ( isset( $input['hover_tooltip_text'] ) ) {
+			$hover_tooltip = sanitize_text_field( wp_unslash( $input['hover_tooltip_text'] ) );
+			$hover_tooltip = function_exists( 'mb_substr' ) ? mb_substr( $hover_tooltip, 0, 80 ) : substr( $hover_tooltip, 0, 80 );
+			$clean['hover_tooltip_text'] = trim( $hover_tooltip );
+		} else {
+			$clean['hover_tooltip_text'] = $defaults['hover_tooltip_text'];
+		}
+
 		// Tema visual (lista blanca estricta).
 		$allowed_themes = array( 'light', 'dark', 'custom' );
 		$raw_theme      = isset( $input['theme'] ) ? sanitize_key( wp_unslash( $input['theme'] ) ) : '';
@@ -469,6 +477,24 @@ class CopyClickWP_Settings {
 							</div>
 
 							<div class="ccwp-field">
+								<label for="ccwp_hover_tooltip_text" class="ccwp-label">
+									<?php esc_html_e( 'Tooltip al pasar el cursor', 'copyclickwp' ); ?>
+								</label>
+								<input
+									type="text"
+									id="ccwp_hover_tooltip_text"
+									name="<?php echo esc_attr( CCWP_OPTION_KEY ); ?>[hover_tooltip_text]"
+									value="<?php echo esc_attr( $options['hover_tooltip_text'] ); ?>"
+									maxlength="80"
+									class="regular-text"
+									placeholder="<?php esc_attr_e( 'Este texto se puede copiar', 'copyclickwp' ); ?>"
+								/>
+								<p class="description">
+									<?php esc_html_e( 'Se muestra al pasar el cursor sobre cualquier bloque o código copiable. Déjalo vacío para ocultarlo.', 'copyclickwp' ); ?>
+								</p>
+							</div>
+
+							<div class="ccwp-field">
 								<label for="ccwp_theme" class="ccwp-label">
 									<?php esc_html_e( 'Tema visual', 'copyclickwp' ); ?>
 								</label>
@@ -579,6 +605,7 @@ class CopyClickWP_Settings {
 							<div
 								id="ccwp-preview-block"
 								class="ccwp-block-wrap ccwp-mode-<?php echo esc_attr( $options['pre_mode'] ); ?> ccwp-theme-<?php echo esc_attr( $options['theme'] ); ?><?php echo ! empty( $options['show_language_badge'] ) ? ' ccwp-has-badge' : ''; ?>"
+								data-ccwp-hover-tooltip="<?php echo esc_attr( $options['hover_tooltip_text'] ); ?>"
 							>
 								<span
 									id="ccwp-preview-badge"
@@ -617,7 +644,7 @@ function ccwp_saludo( $nombre ) {
 										class="ccwp-inline-code ccwp-theme-<?php echo esc_attr( $options['theme'] ); ?><?php echo empty( $options['enable_inline'] ) ? ' is-disabled' : ''; ?>"
 										tabindex="0"
 										role="button"
-										data-ccwp-tooltip="<?php echo esc_attr( $options['copied_text'] ); ?>"
+										data-ccwp-tooltip="<?php echo esc_attr( $options['hover_tooltip_text'] ); ?>"
 									>wp cache flush</code>
 									<?php esc_html_e( 'en tu terminal para limpiar la caché.', 'copyclickwp' ); ?>
 								</p>

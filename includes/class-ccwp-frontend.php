@@ -169,6 +169,7 @@ class CopyClickWP_Frontend {
 				'stripPrompts'      => ! empty( $this->options['strip_prompts'] ),
 				'buttonText'        => (string) $this->options['button_text'],
 				'copiedText'        => (string) $this->options['copied_text'],
+				'hoverTooltipText'  => (string) $this->options['hover_tooltip_text'],
 				'theme'             => (string) $this->options['theme'],
 				'ariaCopy'          => __( 'Copiar código al portapapeles', 'copyclickwp' ),
 				'ariaCopyInline'    => __( 'Haz clic para copiar este fragmento de código', 'copyclickwp' ),

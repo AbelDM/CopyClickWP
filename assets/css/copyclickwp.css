@@ -81,6 +81,50 @@
 	box-shadow: inset 0 0 0 1px var(--ccwp-btn-border);
 }
 
+/* Tooltip al pasar el cursor sobre bloques <pre> copiables */
+.ccwp-block-wrap[data-ccwp-hover-tooltip]:not([data-ccwp-hover-tooltip=""])::after {
+	content: attr(data-ccwp-hover-tooltip);
+	position: absolute;
+	left: 50%;
+	bottom: calc(100% + 9px);
+	transform: translateX(-50%) translateY(4px);
+	z-index: 20;
+	padding: 5px 10px;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	font-size: 11.5px;
+	font-weight: 600;
+	line-height: 1.25;
+	white-space: nowrap;
+	color: var(--ccwp-tooltip-text, #ffffff);
+	background: var(--ccwp-tooltip-bg, #0f172a);
+	border-radius: 6px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.ccwp-block-wrap[data-ccwp-hover-tooltip]:not([data-ccwp-hover-tooltip=""])::before {
+	content: "";
+	position: absolute;
+	left: 50%;
+	bottom: calc(100% + 4px);
+	transform: translateX(-50%) translateY(4px);
+	z-index: 20;
+	border: 5px solid transparent;
+	border-top-color: var(--ccwp-tooltip-bg, #0f172a);
+	border-bottom-width: 0;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.ccwp-block-wrap[data-ccwp-hover-tooltip]:not([data-ccwp-hover-tooltip=""]):not(.is-copied):hover::after,
+.ccwp-block-wrap[data-ccwp-hover-tooltip]:not([data-ccwp-hover-tooltip=""]):not(.is-copied):hover::before {
+	opacity: 1;
+	transform: translateX(-50%) translateY(0);
+}
+
 /* ==========================================================================
    Badge de lenguaje (esquina superior izquierda)
    ========================================================================== */
@@ -237,12 +281,12 @@
 	line-height: 1.2;
 	white-space: nowrap;
 	color: var(--ccwp-tooltip-text, #ffffff);
-	background: var(--ccwp-accent, #22c55e);
+	background: var(--ccwp-tooltip-bg, #0f172a);
 	border-radius: 5px;
 	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
 	opacity: 0;
 	pointer-events: none;
-	transition: opacity 0.16s ease, transform 0.16s ease;
+	transition: opacity 0.16s ease, transform 0.16s ease, background-color 0.16s ease;
 }
 
 .ccwp-inline-code::before {
@@ -253,15 +297,30 @@
 	transform: translateX(-50%) translateY(4px);
 	z-index: 20;
 	border: 5px solid transparent;
-	border-top-color: var(--ccwp-accent, #22c55e);
+	border-top-color: var(--ccwp-tooltip-bg, #0f172a);
 	border-bottom-width: 0;
 	opacity: 0;
 	pointer-events: none;
-	transition: opacity 0.16s ease, transform 0.16s ease;
+	transition: opacity 0.16s ease, transform 0.16s ease, border-top-color 0.16s ease;
 }
 
-.ccwp-inline-code.is-copied::after,
+.ccwp-inline-code[data-ccwp-tooltip]:not([data-ccwp-tooltip=""]):not(.is-disabled):hover::after,
+.ccwp-inline-code[data-ccwp-tooltip]:not([data-ccwp-tooltip=""]):not(.is-disabled):hover::before,
+.ccwp-inline-code[data-ccwp-tooltip]:not([data-ccwp-tooltip=""]):not(.is-disabled):focus-visible::after,
+.ccwp-inline-code[data-ccwp-tooltip]:not([data-ccwp-tooltip=""]):not(.is-disabled):focus-visible::before {
+	opacity: 1;
+	transform: translateX(-50%) translateY(0);
+}
+
+.ccwp-inline-code.is-copied::after {
+	color: var(--ccwp-accent-text, #ffffff);
+	background: var(--ccwp-accent, #22c55e);
+	opacity: 1;
+	transform: translateX(-50%) translateY(0);
+}
+
 .ccwp-inline-code.is-copied::before {
+	border-top-color: var(--ccwp-accent, #22c55e);
 	opacity: 1;
 	transform: translateX(-50%) translateY(0);
 }
@@ -283,6 +342,8 @@
 
 @media (prefers-reduced-motion: reduce) {
 	.ccwp-copy-btn,
+	.ccwp-block-wrap::after,
+	.ccwp-block-wrap::before,
 	.ccwp-inline-code,
 	.ccwp-inline-code::after,
 	.ccwp-inline-code::before {
